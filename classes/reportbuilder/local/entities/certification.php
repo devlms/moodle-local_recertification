@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_recertify\reportbuilder\local\entities;
+namespace local_recertification\reportbuilder\local\entities;
 
 use core_reportbuilder\local\entities\base;
 use core_reportbuilder\local\filters\date;
@@ -25,7 +25,7 @@ use lang_string;
 /**
  * Report builder entity for archived certifications.
  *
- * @package    local_recertify
+ * @package    local_recertification
  * @copyright  2026 DevLMS <contact@devlms.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -36,7 +36,7 @@ class certification extends base {
      * @return string[]
      */
     protected function get_default_tables(): array {
-        return ['local_recertify_history'];
+        return ['local_recertification_history'];
     }
 
     /**
@@ -45,7 +45,7 @@ class certification extends base {
      * @return lang_string
      */
     protected function get_default_entity_title(): lang_string {
-        return new lang_string('entitycertification', 'local_recertify');
+        return new lang_string('entitycertification', 'local_recertification');
     }
 
     /**
@@ -54,9 +54,9 @@ class certification extends base {
      * @return base
      */
     public function initialise(): base {
-        $alias = $this->get_table_alias('local_recertify_history');
+        $alias = $this->get_table_alias('local_recertification_history');
         foreach (['timecompleted' => 'completed', 'timeexpired' => 'expired'] as $field => $label) {
-            $this->add_column((new column($field, new lang_string($label, 'local_recertify'), $this->get_entity_name()))
+            $this->add_column((new column($field, new lang_string($label, 'local_recertification'), $this->get_entity_name()))
                 ->add_joins($this->get_joins())
                 ->set_type(column::TYPE_TIMESTAMP)
                 ->add_field("{$alias}.{$field}")
@@ -65,13 +65,14 @@ class certification extends base {
             $filter = (new filter(
                 date::class,
                 $field,
-                new lang_string($label, 'local_recertify'),
+                new lang_string($label, 'local_recertification'),
                 $this->get_entity_name(),
                 "{$alias}.{$field}"
             ))->add_joins($this->get_joins());
             $this->add_filter($filter)->add_condition($filter);
         }
-        $this->add_column((new column('finalgrade', new lang_string('finalgrade', 'local_recertify'), $this->get_entity_name()))
+        $finalgrade = new lang_string('finalgrade', 'local_recertification');
+        $this->add_column((new column('finalgrade', $finalgrade, $this->get_entity_name()))
             ->add_joins($this->get_joins())
             ->set_type(column::TYPE_FLOAT)
             ->add_field("{$alias}.finalgrade")
@@ -80,7 +81,7 @@ class certification extends base {
         $filter = (new filter(
             number::class,
             'finalgrade',
-            new lang_string('finalgrade', 'local_recertify'),
+            new lang_string('finalgrade', 'local_recertification'),
             $this->get_entity_name(),
             "{$alias}.finalgrade"
         ))->add_joins($this->get_joins());

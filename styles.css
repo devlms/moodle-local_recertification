@@ -1,9 +1,9 @@
-.local-recertify-period {
+.local-recertification-period {
     max-width: 48rem;
     color: #495057;
 }
 
-.local-recertify-due {
+.local-recertification-due {
     display: flex;
     gap: .35rem;
     align-items: center;
@@ -12,36 +12,36 @@
 }
 
 /* Expiry timeline: expired on the left, then today to a full period ahead; the reminder window is shaded. */
-.local-recertify-timeline {
+.local-recertification-timeline {
     margin: 2.5rem 0 .5rem;
 }
 
-.local-recertify-track {
+.local-recertification-track {
     position: relative;
     height: 4.25rem;
     border-bottom: 2px solid #343a40;
 }
 
-.local-recertify-zone-expired,
-.local-recertify-zone-window {
+.local-recertification-zone-expired,
+.local-recertification-zone-window {
     position: absolute;
     top: 0;
     bottom: 0;
 }
 
-.local-recertify-zone-expired {
+.local-recertification-zone-expired {
     left: 0;
     width: var(--expired);
     background: repeating-linear-gradient(135deg, #fbe9e7 0 6px, #fff 6px 12px);
 }
 
-.local-recertify-zone-window {
+.local-recertification-zone-window {
     left: var(--expired);
     width: var(--window);
     background: #fdf3e1;
 }
 
-.local-recertify-today {
+.local-recertification-today {
     position: absolute;
     top: -1.6rem;
     bottom: -.4rem;
@@ -49,7 +49,7 @@
     border-left: 2px solid #1d2125;
 }
 
-.local-recertify-today > span {
+.local-recertification-today > span {
     position: absolute;
     top: 0;
     left: .4rem;
@@ -60,7 +60,7 @@
     white-space: nowrap;
 }
 
-.local-recertify-dot {
+.local-recertification-dot {
     position: absolute;
     bottom: calc(.35rem + var(--lane) * .95rem);
     width: .8rem;
@@ -71,19 +71,19 @@
     box-shadow: 0 0 0 1px rgba(29, 33, 37, .25);
 }
 
-.local-recertify-dot.tone-success {
+.local-recertification-dot.tone-success {
     background: #357a32;
 }
 
-.local-recertify-dot.tone-warning {
+.local-recertification-dot.tone-warning {
     background: #d48a1b;
 }
 
-.local-recertify-dot.tone-danger {
+.local-recertification-dot.tone-danger {
     background: #ca3120;
 }
 
-.local-recertify-axis {
+.local-recertification-axis {
     position: relative;
     height: 1.5rem;
     margin-top: .35rem;
@@ -91,51 +91,51 @@
     font-size: .8125rem;
 }
 
-.local-recertify-axis span {
+.local-recertification-axis span {
     position: absolute;
     top: 0;
     white-space: nowrap;
 }
 
-.local-recertify-axis .is-expired {
+.local-recertification-axis .is-expired {
     left: 0;
 }
 
 
-.local-recertify-axis .is-end {
+.local-recertification-axis .is-end {
     right: 0;
 }
 
 /* The counts, as one sentence of filter links. */
-.local-recertify-filters {
+.local-recertification-filters {
     display: flex;
     flex-wrap: wrap;
     gap: .25rem 1.25rem;
     margin: .75rem 0 1.25rem;
 }
 
-.local-recertify-filter {
+.local-recertification-filter {
     color: #1d2125;
 }
 
-.local-recertify-filter strong {
+.local-recertification-filter strong {
     font-variant-numeric: tabular-nums;
 }
 
-.local-recertify-filter.active {
+.local-recertification-filter.active {
     text-decoration: underline;
     text-decoration-thickness: 2px;
 }
 
-.local-recertify .table.local-recertify-status td {
+.local-recertification .table.local-recertification-status td {
     vertical-align: middle;
 }
 
-.local-recertify-status .badge {
+.local-recertification-status .badge {
     font-size: .8125rem;
     padding: .35em .65em;
 }
 
-.local-recertify-settings {
+.local-recertification-settings {
     max-width: 40rem;
 }

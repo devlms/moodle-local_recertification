@@ -14,18 +14,18 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_recertify\reportbuilder\datasource;
+namespace local_recertification\reportbuilder\datasource;
 
 use core_reportbuilder\datasource;
 use core_reportbuilder\local\entities\{course, user};
-use local_recertify\reportbuilder\local\entities\certification;
+use local_recertification\reportbuilder\local\entities\certification;
 
 /**
  * Report source for past certifications across the site, for compliance reporting.
  *
- * Only for people with local/recertify:viewall at site level.
+ * Only for people with local/recertification:viewall at site level.
  *
- * @package    local_recertify
+ * @package    local_recertification
  * @copyright  2026 DevLMS <contact@devlms.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -36,7 +36,7 @@ class certifications extends datasource {
      * @return string
      */
     public static function get_name(): string {
-        return get_string('certificationsource', 'local_recertify');
+        return get_string('certificationsource', 'local_recertification');
     }
 
     /**
@@ -45,7 +45,7 @@ class certifications extends datasource {
      * @return bool
      */
     public static function is_available(): bool {
-        return has_capability('local/recertify:viewall', \context_system::instance());
+        return has_capability('local/recertification:viewall', \context_system::instance());
     }
 
     /**
@@ -53,8 +53,8 @@ class certifications extends datasource {
      */
     protected function initialise(): void {
         $entity = new certification();
-        $alias = $entity->get_table_alias('local_recertify_history');
-        $this->set_main_table('local_recertify_history', $alias);
+        $alias = $entity->get_table_alias('local_recertification_history');
+        $this->set_main_table('local_recertification_history', $alias);
         $this->add_entity($entity);
         $course = new course();
         $coursealias = $course->get_table_alias('course');

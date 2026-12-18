@@ -14,12 +14,12 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_recertify\event;
+namespace local_recertification\event;
 
 /**
  * Logged when a certification expires and the learner's progress is reset.
  *
- * @package    local_recertify
+ * @package    local_recertification
  * @copyright  2026 DevLMS <contact@devlms.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -30,7 +30,7 @@ class certification_expired extends \core\event\base {
     protected function init() {
         $this->data['crud'] = 'u';
         $this->data['edulevel'] = self::LEVEL_OTHER;
-        $this->data['objecttable'] = 'local_recertify_history';
+        $this->data['objecttable'] = 'local_recertification_history';
     }
 
     /**
@@ -39,7 +39,7 @@ class certification_expired extends \core\event\base {
      * @return string
      */
     public static function get_name() {
-        return get_string('event:expired', 'local_recertify');
+        return get_string('event:expired', 'local_recertification');
     }
 
     /**
@@ -58,7 +58,7 @@ class certification_expired extends \core\event\base {
      * @return \moodle_url
      */
     public function get_url() {
-        return new \moodle_url('/local/recertify/status.php', ['courseid' => $this->courseid]);
+        return new \moodle_url('/local/recertification/status.php', ['courseid' => $this->courseid]);
     }
 
     /**
@@ -79,6 +79,6 @@ class certification_expired extends \core\event\base {
      * @return array
      */
     public static function get_objectid_mapping() {
-        return ['db' => 'local_recertify_history', 'restore' => self::NOT_MAPPED];
+        return ['db' => 'local_recertification_history', 'restore' => self::NOT_MAPPED];
     }
 }

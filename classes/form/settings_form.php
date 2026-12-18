@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_recertify\form;
+namespace local_recertification\form;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -23,7 +23,7 @@ require_once($CFG->libdir . '/formslib.php');
 /**
  * Recertification settings for a course.
  *
- * @package    local_recertify
+ * @package    local_recertification
  * @copyright  2026 DevLMS <contact@devlms.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -35,15 +35,15 @@ class settings_form extends \moodleform {
         $mform = $this->_form;
         $mform->addElement('hidden', 'courseid');
         $mform->setType('courseid', PARAM_INT);
-        $mform->addElement('advcheckbox', 'enabled', get_string('enabled', 'local_recertify'));
-        $mform->addHelpButton('enabled', 'enabled', 'local_recertify');
-        $mform->addElement('text', 'perioddays', get_string('perioddays', 'local_recertify'), ['size' => 6]);
+        $mform->addElement('advcheckbox', 'enabled', get_string('enabled', 'local_recertification'));
+        $mform->addHelpButton('enabled', 'enabled', 'local_recertification');
+        $mform->addElement('text', 'perioddays', get_string('perioddays', 'local_recertification'), ['size' => 6]);
         $mform->setType('perioddays', PARAM_INT);
         $mform->addRule('perioddays', null, 'required', null, 'client');
-        $mform->addHelpButton('perioddays', 'perioddays', 'local_recertify');
-        $mform->addElement('text', 'reminderdays', get_string('reminderdays', 'local_recertify'), ['size' => 20]);
+        $mform->addHelpButton('perioddays', 'perioddays', 'local_recertification');
+        $mform->addElement('text', 'reminderdays', get_string('reminderdays', 'local_recertification'), ['size' => 20]);
         $mform->setType('reminderdays', PARAM_SEQUENCE);
-        $mform->addHelpButton('reminderdays', 'reminderdays', 'local_recertify');
+        $mform->addHelpButton('reminderdays', 'reminderdays', 'local_recertification');
         $this->add_action_buttons(false);
     }
 
@@ -57,10 +57,13 @@ class settings_form extends \moodleform {
     public function validation($data, $files) {
         $errors = parent::validation($data, $files);
         if ((int) $data['perioddays'] < 1) {
-            $errors['perioddays'] = get_string('error:period', 'local_recertify');
+            $errors['perioddays'] = get_string('error:period', 'local_recertification');
         }
-        if (!empty($data['enabled']) && ($why = \local_recertify\local\resetter::blocking_criteria((int) $data['courseid']))) {
-            $errors['enabled'] = get_string($why, 'local_recertify');
+        if (
+            !empty($data['enabled'])
+            && ($why = \local_recertification\local\resetter::blocking_criteria((int) $data['courseid']))
+        ) {
+            $errors['enabled'] = get_string($why, 'local_recertification');
         }
         return $errors;
     }

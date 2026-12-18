@@ -14,27 +14,27 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_recertify\local;
+namespace local_recertification\local;
 
-use local_recertify\task\process;
+use local_recertification\task\process;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_recertify\local\settings::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_recertify\local\schedule::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_recertify\task\process::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_recertify\local\notifier::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_recertify\event\certification_expired::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_recertification\local\settings::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_recertification\local\schedule::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_recertification\task\process::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_recertification\local\notifier::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_recertification\event\certification_expired::class)]
 /**
  * Tests for settings, the schedule and the daily task.
  *
- * @package    local_recertify
+ * @package    local_recertification
  * @category   test
  * @copyright  2026 DevLMS <contact@devlms.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_recertify\local\settings
- * @covers     \local_recertify\local\schedule
- * @covers     \local_recertify\task\process
- * @covers     \local_recertify\local\notifier
- * @covers     \local_recertify\event\certification_expired
+ * @covers     \local_recertification\local\settings
+ * @covers     \local_recertification\local\schedule
+ * @covers     \local_recertification\task\process
+ * @covers     \local_recertification\local\notifier
+ * @covers     \local_recertification\event\certification_expired
  */
 final class schedule_test extends \advanced_testcase {
     /** @var int A fixed "now". */
@@ -139,7 +139,7 @@ final class schedule_test extends \advanced_testcase {
         $this->assertSame('expiring', schedule::status($cfg, (int) $expiring->id, self::NOW)->state);
         $this->assertSame(self::NOW + 15 * self::DAY, schedule::status($cfg, (int) $expiring->id, self::NOW)->expires);
         $this->assertSame('none', schedule::status($cfg, (int) $none->id, self::NOW)->state);
-        $DB->insert_record('local_recertify_history', (object) ['courseid' => $this->course->id, 'userid' => $none->id,
+        $DB->insert_record('local_recertification_history', (object) ['courseid' => $this->course->id, 'userid' => $none->id,
             'timecompleted' => 1, 'timeexpired' => 2, 'archive' => '{}']);
         $this->assertSame('expired', schedule::status($cfg, (int) $none->id, self::NOW)->state);
     }
@@ -157,20 +157,20 @@ final class schedule_test extends \advanced_testcase {
         ob_end_clean();
 
         $this->assertFalse($DB->record_exists('course_completions', ['userid' => $expired->id]));
-        $this->assertTrue($DB->record_exists('local_recertify_history', ['userid' => $expired->id]));
+        $this->assertTrue($DB->record_exists('local_recertification_history', ['userid' => $expired->id]));
         $this->assertTrue($DB->record_exists('course_completions', ['userid' => $soon->id]));
         $messages = $sink->get_messages();
         $this->assertEqualsCanonicalizing(
             [[(int) $expired->id, 'expired'], [(int) $soon->id, 'reminder']],
             array_map(fn($m) => [(int) $m->useridto, $m->eventtype], $messages)
         );
-        $logged = array_filter($events->get_events(), fn($e) => $e instanceof \local_recertify\event\certification_expired);
+        $logged = array_filter($events->get_events(), fn($e) => $e instanceof \local_recertification\event\certification_expired);
         $this->assertCount(1, $logged);
         $event = reset($logged);
         $this->assertStringContainsString("user with id '{$expired->id}'", $event->get_description());
-        $this->assertStringContainsString('/local/recertify/status.php', $event->get_url()->out(false));
+        $this->assertStringContainsString('/local/recertification/status.php', $event->get_url()->out(false));
         $this->assertNotEmpty($event::get_name());
-        $this->assertSame('local_recertify_history', $event::get_objectid_mapping()['db']);
+        $this->assertSame('local_recertification_history', $event::get_objectid_mapping()['db']);
         $this->assertNotEmpty((new process())->get_name());
         $this->assertNotEmpty($disabled);
 

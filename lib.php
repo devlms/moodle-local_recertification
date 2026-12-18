@@ -17,7 +17,7 @@
 /**
  * Navigation.
  *
- * @package    local_recertify
+ * @package    local_recertification
  * @copyright  2026 DevLMS <contact@devlms.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -29,14 +29,14 @@
  * @param stdClass $course
  * @param context_course $context
  */
-function local_recertify_extend_navigation_course(navigation_node $navigation, stdClass $course, context_course $context) {
-    if (has_capability('local/recertify:viewstatus', $context)) {
+function local_recertification_extend_navigation_course(navigation_node $navigation, stdClass $course, context_course $context) {
+    if (has_capability('local/recertification:viewstatus', $context)) {
         $navigation->add(
-            get_string('pluginname', 'local_recertify'),
-            new moodle_url('/local/recertify/status.php', ['courseid' => $course->id]),
+            get_string('pluginname', 'local_recertification'),
+            new moodle_url('/local/recertification/status.php', ['courseid' => $course->id]),
             navigation_node::TYPE_SETTING,
             null,
-            'local_recertify',
+            'local_recertification',
             new pix_icon('i/completion-auto-enabled', '')
         );
     }
@@ -48,9 +48,9 @@ function local_recertify_extend_navigation_course(navigation_node $navigation, s
  *
  * @param stdClass $course
  */
-function local_recertify_pre_course_delete($course) {
+function local_recertification_pre_course_delete($course) {
     global $DB;
-    foreach (['local_recertify_course', 'local_recertify_history', 'local_recertify_notice'] as $table) {
+    foreach (['local_recertification_course', 'local_recertification_history', 'local_recertification_notice'] as $table) {
         $DB->delete_records($table, ['courseid' => $course->id]);
     }
 }

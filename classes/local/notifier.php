@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_recertify\local;
+namespace local_recertification\local;
 
 use context_course;
 use core_user;
@@ -23,7 +23,7 @@ use moodle_url;
 /**
  * Messages to learners.
  *
- * @package    local_recertify
+ * @package    local_recertification
  * @copyright  2026 DevLMS <contact@devlms.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -45,8 +45,8 @@ final class notifier {
             $course,
             $user,
             'reminder',
-            get_string('message:reminder:subject', 'local_recertify', $a),
-            get_string('message:reminder', 'local_recertify', $a)
+            get_string('message:reminder:subject', 'local_recertification', $a),
+            get_string('message:reminder', 'local_recertification', $a)
         );
     }
 
@@ -63,8 +63,8 @@ final class notifier {
             $course,
             $user,
             'expired',
-            get_string('message:expired:subject', 'local_recertify', $name),
-            get_string('message:expired', 'local_recertify', $name)
+            get_string('message:expired:subject', 'local_recertification', $name),
+            get_string('message:expired', 'local_recertification', $name)
         );
     }
 
@@ -90,7 +90,7 @@ final class notifier {
      */
     private static function send(\stdClass $course, \stdClass $user, string $provider, string $subject, string $text): void {
         $message = new \core\message\message();
-        $message->component = 'local_recertify';
+        $message->component = 'local_recertification';
         $message->name = $provider;
         $message->userfrom = core_user::get_noreply_user();
         $message->userto = $user;

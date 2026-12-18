@@ -14,21 +14,21 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_recertify\reportbuilder\datasource;
+namespace local_recertification\reportbuilder\datasource;
 
 use core_reportbuilder\tests\core_reportbuilder_testcase;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_recertify\reportbuilder\datasource\certifications::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_recertify\reportbuilder\local\entities\certification::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_recertification\reportbuilder\datasource\certifications::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_recertification\reportbuilder\local\entities\certification::class)]
 /**
  * Tests for the certifications report source.
  *
- * @package    local_recertify
+ * @package    local_recertification
  * @category   test
  * @copyright  2026 DevLMS <contact@devlms.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_recertify\reportbuilder\datasource\certifications
- * @covers     \local_recertify\reportbuilder\local\entities\certification
+ * @covers     \local_recertification\reportbuilder\datasource\certifications
+ * @covers     \local_recertification\reportbuilder\local\entities\certification
  */
 final class certifications_test extends core_reportbuilder_testcase {
     /**
@@ -40,7 +40,7 @@ final class certifications_test extends core_reportbuilder_testcase {
         global $DB;
         $course = $this->getDataGenerator()->create_course(['fullname' => 'Fire safety']);
         $user = $this->getDataGenerator()->create_and_enrol($course, 'student');
-        $DB->insert_record('local_recertify_history', (object) ['courseid' => $course->id, 'userid' => $user->id,
+        $DB->insert_record('local_recertification_history', (object) ['courseid' => $course->id, 'userid' => $user->id,
             'timecompleted' => 1700000000, 'timeexpired' => 1731536000, 'finalgrade' => 92.5, 'archive' => '{}']);
         return [$course, $user];
     }

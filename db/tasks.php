@@ -17,7 +17,7 @@
 /**
  * Scheduled tasks.
  *
- * @package    local_recertify
+ * @package    local_recertification
  * @copyright  2026 DevLMS <contact@devlms.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -26,7 +26,7 @@ defined('MOODLE_INTERNAL') || die();
 
 $tasks = [
     [
-        'classname' => 'local_recertify\task\process',
+        'classname' => 'local_recertification\task\process',
         'blocking' => 0,
         'minute' => 'R',
         'hour' => '2',

@@ -1,13 +1,13 @@
-# Recertification for Moodle (local_recertify)
+# Recertification for Moodle (local_recertification)
 
-[![CI](https://github.com/devlms/moodle-local_recertify/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/devlms/moodle-local_recertify/actions/workflows/ci.yml)
-[![PHPUnit + Behat](https://img.shields.io/endpoint?url=https%3A%2F%2Fdevlms.github.io%2Fmoodle-local_recertify%2Fbadges%2Fmoodle.json)](https://devlms.github.io/moodle-local_recertify/)
-[![PHP coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fdevlms.github.io%2Fmoodle-local_recertify%2Fbadges%2Fphp-coverage.json)](https://devlms.github.io/moodle-local_recertify/php-coverage/)
+[![CI](https://github.com/devlms/moodle-local_recertification/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/devlms/moodle-local_recertification/actions/workflows/ci.yml)
+[![PHPUnit + Behat](https://img.shields.io/endpoint?url=https%3A%2F%2Fdevlms.github.io%2Fmoodle-local_recertification%2Fbadges%2Fmoodle.json)](https://devlms.github.io/moodle-local_recertification/)
+[![PHP coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fdevlms.github.io%2Fmoodle-local_recertification%2Fbadges%2Fphp-coverage.json)](https://devlms.github.io/moodle-local_recertification/php-coverage/)
 [![Moodle](https://img.shields.io/badge/Moodle-4.5%20to%205.3-f98012)](https://moodledev.io/general/releases)
 [![PHP](https://img.shields.io/badge/PHP-8.1%20to%208.4-777bb4)](https://www.php.net/supported-versions.php)
 [![License: GPL v3](https://img.shields.io/badge/license-GPL%20v3-blue)](LICENSE)
 [![Maturity](https://img.shields.io/badge/maturity-stable-green)](version.php)
-[![Sponsor](https://img.shields.io/badge/sponsor-this%20plugin-2438ff)](https://devlms.com/sponsors/?plugin=local_recertify)
+[![Sponsor](https://img.shields.io/badge/sponsor-this%20plugin-2438ff)](https://devlms.com/sponsors/?plugin=local_recertification)
 
 Make course completions expire. A year after a learner completes a mandatory course (fire safety, safeguarding, data protection, any annual refresher), their certification expires: Moodle archives what they did, resets their progress in that course, and asks them to complete it again. Reminders go out before it expires.
 
@@ -38,13 +38,13 @@ Clearing a learner's completion is not enough. Moodle recalculates activity comp
 
 Needs Moodle 4.5 to 5.3 with cron running and completion tracking on.
 
-1. Download the zip from [Releases](https://github.com/devlms/moodle-local_recertify/releases) and install it under Site administration, Plugins, Install plugins. Or clone it:
+1. Download the zip from [Releases](https://github.com/devlms/moodle-local_recertification/releases) and install it under Site administration, Plugins, Install plugins. Or clone it:
 
    ```bash
    # Moodle 4.5 and 5.0
-   git clone https://github.com/devlms/moodle-local_recertify.git local/recertify
+   git clone https://github.com/devlms/moodle-local_recertification.git local/recertification
    # Moodle 5.1 and later
-   git clone https://github.com/devlms/moodle-local_recertify.git public/local/recertify
+   git clone https://github.com/devlms/moodle-local_recertification.git public/local/recertification
    ```
 
 2. Visit Site administration, Notifications to finish the install.
@@ -54,13 +54,13 @@ Needs Moodle 4.5 to 5.3 with cron running and completion tracking on.
 
 | Capability | Default roles | Allows |
 | --- | --- | --- |
-| `local/recertify:viewstatus` | Teacher, non-editing teacher, manager | See learners' status in the course |
-| `local/recertify:manage` | Teacher, manager | Change the course's settings |
-| `local/recertify:viewall` | Manager (site) | Build site-wide reports on past certifications |
+| `local/recertification:viewstatus` | Teacher, non-editing teacher, manager | See learners' status in the course |
+| `local/recertification:manage` | Teacher, manager | Change the course's settings |
+| `local/recertification:viewall` | Manager (site) | Build site-wide reports on past certifications |
 
 ## Tests
 
-PHPUnit covers the reset (including the spring-back case: a reset that holds after the learner reopens the quiz), the archive, retaking and certifying again, other learners left alone, SCORM, the reminder schedule and its catch-up rule, the daily task, the privacy provider and the report source. A Behat scenario covers the status page and settings. CI runs on Moodle 4.5 to 5.3 with PostgreSQL and MariaDB: [reports](https://devlms.github.io/moodle-local_recertify/).
+PHPUnit covers the reset (including the spring-back case: a reset that holds after the learner reopens the quiz), the archive, retaking and certifying again, other learners left alone, SCORM, the reminder schedule and its catch-up rule, the daily task, the privacy provider and the report source. A Behat scenario covers the status page and settings. CI runs on Moodle 4.5 to 5.3 with PostgreSQL and MariaDB: [reports](https://devlms.github.io/moodle-local_recertification/).
 
 ## Who made it
 
@@ -69,7 +69,7 @@ PHPUnit covers the reset (including the spring-back case: a reset that holds aft
 ## Sponsors
 
 <!-- sponsors:start -->
-No sponsors yet. [Sponsor this plugin](https://devlms.com/sponsors/?plugin=local_recertify): your name or logo, with a link to your site, goes here and on [devlms.com/sponsors](https://devlms.com/sponsors/).
+No sponsors yet. [Sponsor this plugin](https://devlms.com/sponsors/?plugin=local_recertification): your name or logo, with a link to your site, goes here and on [devlms.com/sponsors](https://devlms.com/sponsors/).
 <!-- sponsors:end -->
 
 ## License

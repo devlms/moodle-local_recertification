@@ -17,28 +17,28 @@
 /**
  * Recertification status of every learner in a course, and the settings.
  *
- * @package    local_recertify
+ * @package    local_recertification
  * @copyright  2026 DevLMS <contact@devlms.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 require_once(__DIR__ . '/../../config.php');
 
-use local_recertify\form\settings_form;
-use local_recertify\local\settings;
+use local_recertification\form\settings_form;
+use local_recertification\local\settings;
 
 $courseid = required_param('courseid', PARAM_INT);
 $course = get_course($courseid);
 require_login($course);
 $context = context_course::instance($courseid);
-require_capability('local/recertify:viewstatus', $context);
-$canmanage = has_capability('local/recertify:manage', $context);
+require_capability('local/recertification:viewstatus', $context);
+$canmanage = has_capability('local/recertification:manage', $context);
 
-$url = new moodle_url('/local/recertify/status.php', ['courseid' => $courseid]);
+$url = new moodle_url('/local/recertification/status.php', ['courseid' => $courseid]);
 $PAGE->set_url($url);
 $PAGE->set_context($context);
 $PAGE->set_pagelayout('incourse');
-$PAGE->set_title(get_string('pluginname', 'local_recertify'));
+$PAGE->set_title(get_string('pluginname', 'local_recertification'));
 $PAGE->set_heading(format_string($course->fullname, true, ['context' => $context]));
 
 $cfg = settings::get($courseid);
@@ -55,7 +55,7 @@ if ($canmanage) {
 }
 
 $learners = get_enrolled_users($context, 'moodle/course:isincompletionreports', 0, 'u.*', 'u.lastname, u.firstname', 0, 0, true);
-$page = new \local_recertify\output\status_page(
+$page = new \local_recertification\output\status_page(
     $course,
     $cfg,
     array_values($learners),
@@ -65,19 +65,19 @@ $page = new \local_recertify\output\status_page(
 );
 
 echo $OUTPUT->header();
-echo $OUTPUT->heading(get_string('pluginname', 'local_recertify'));
+echo $OUTPUT->heading(get_string('pluginname', 'local_recertification'));
 if ($canmanage) {
     $tabs = [];
     foreach (['status' => 'learners', 'settings' => 'settings'] as $name => $label) {
-        $tabs[] = new tabobject($name, new moodle_url($url, ['tab' => $name]), get_string($label, 'local_recertify'));
+        $tabs[] = new tabobject($name, new moodle_url($url, ['tab' => $name]), get_string($label, 'local_recertification'));
     }
-    echo html_writer::div($OUTPUT->tabtree($tabs, $tab), 'local-recertify-tabs');
+    echo html_writer::div($OUTPUT->tabtree($tabs, $tab), 'local-recertification-tabs');
 }
 if ($tab === 'settings') {
-    echo html_writer::start_div('local-recertify-settings');
+    echo html_writer::start_div('local-recertification-settings');
     $form->display();
     echo html_writer::end_div();
 } else {
-    echo $OUTPUT->render_from_template('local_recertify/status', $page->export_for_template($OUTPUT));
+    echo $OUTPUT->render_from_template('local_recertification/status', $page->export_for_template($OUTPUT));
 }
 echo $OUTPUT->footer();

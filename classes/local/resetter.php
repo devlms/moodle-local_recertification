@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_recertify\local;
+namespace local_recertification\local;
 
 use cm_info;
 use grade_grade;
@@ -32,7 +32,7 @@ use moodle_exception;
  * Covered: activity and course completion, "viewed" records, gradebook grades, quiz attempts and
  * SCORM attempts. Assignment submissions are not reset yet.
  *
- * @package    local_recertify
+ * @package    local_recertification
  * @copyright  2026 DevLMS <contact@devlms.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -57,7 +57,7 @@ final class resetter {
             ['userid' => $userid, 'course' => $courseid]
         );
         if (!$timecompleted) {
-            throw new moodle_exception('error:notcompleted', 'local_recertify');
+            throw new moodle_exception('error:notcompleted', 'local_recertification');
         }
         $modinfo = get_fast_modinfo($courseid);
 
@@ -128,7 +128,7 @@ final class resetter {
         global $DB;
         // Inside the transaction, so an attempt submitted meanwhile is either archived or kept.
         [$archive, $finalgrade] = self::snapshot($courseid, $userid, $modinfo);
-        $historyid = (int) $DB->insert_record('local_recertify_history', (object) [
+        $historyid = (int) $DB->insert_record('local_recertification_history', (object) [
             'courseid' => $courseid,
             'userid' => $userid,
             'timecompleted' => $timecompleted,
@@ -154,7 +154,7 @@ final class resetter {
         // history records who removed it.
         foreach (grade_item::fetch_all(['courseid' => $courseid]) ?: [] as $item) {
             if ($grade = grade_grade::fetch(['itemid' => $item->id, 'userid' => $userid])) {
-                $grade->delete('local_recertify');
+                $grade->delete('local_recertification');
             }
             if ($item->is_course_item()) {
                 $item->force_regrading();

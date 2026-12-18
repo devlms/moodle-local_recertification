@@ -14,19 +14,19 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_recertify\local;
+namespace local_recertification\local;
 
 use completion_info;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_recertify\local\resetter::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_recertification\local\resetter::class)]
 /**
  * Tests for resetting one learner's progress in a course.
  *
- * @package    local_recertify
+ * @package    local_recertification
  * @category   test
  * @copyright  2026 DevLMS <contact@devlms.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_recertify\local\resetter
+ * @covers     \local_recertification\local\resetter
  */
 final class resetter_test extends \advanced_testcase {
     /** @var \stdClass */
@@ -144,7 +144,7 @@ final class resetter_test extends \advanced_testcase {
         );
         $historyid = resetter::reset((int) $this->course->id, (int) $user->id);
 
-        $history = $DB->get_record('local_recertify_history', ['id' => $historyid]);
+        $history = $DB->get_record('local_recertification_history', ['id' => $historyid]);
         $this->assertSame($timecompleted, (int) $history->timecompleted);
         $archive = json_decode($history->archive, true);
         $this->assertCount(1, $archive['quiz'][$this->quiz->cmid]);
@@ -181,7 +181,7 @@ final class resetter_test extends \advanced_testcase {
         $historyid = resetter::reset((int) $this->course->id, (int) $user->id);
 
         $this->assertFalse($DB->record_exists('scorm_attempt', ['userid' => $user->id, 'scormid' => $scorm->id]));
-        $archive = json_decode($DB->get_field('local_recertify_history', 'archive', ['id' => $historyid]), true);
+        $archive = json_decode($DB->get_field('local_recertification_history', 'archive', ['id' => $historyid]), true);
         $this->assertSame('passed', $archive['scorm'][$scorm->cmid][0]['scos'][$scoid]['cmi.core.lesson_status']);
     }
 
@@ -232,6 +232,6 @@ final class resetter_test extends \advanced_testcase {
         $user = $this->certified_learner();
         resetter::reset((int) $this->course->id, (int) $user->id);
         delete_course($this->course->id, false);
-        $this->assertFalse($DB->record_exists('local_recertify_history', ['courseid' => $this->course->id]));
+        $this->assertFalse($DB->record_exists('local_recertification_history', ['courseid' => $this->course->id]));
     }
 }

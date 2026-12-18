@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 }}
 {{!
-    @template local_recertify/status
+    @template local_recertification/status
 
     Recertification status of each learner in a course: an expiry timeline (decorative; the table and the filter
     sentence carry the same facts in text), then every learner, most urgent first.
@@ -39,50 +39,50 @@
                   "expiresin": "In 28 days", "past": 1}]
     }
 }}
-<div class="local-recertify">
+<div class="local-recertification">
     {{^enabled}}
     <div class="alert alert-info" role="status">
-        <strong>{{#str}}notenabled, local_recertify{{/str}}</strong>
+        <strong>{{#str}}notenabled, local_recertification{{/str}}</strong>
         <div>{{nextweek}}</div>
     </div>
     {{/enabled}}
-    <p class="local-recertify-period" data-region="period">{{periodtext}}{{#enabled}}{{^hasdue}} {{nextweek}}{{/hasdue}}{{/enabled}}</p>
-    {{#hasdue}}<p class="local-recertify-due" role="status">{{#pix}}i/warning, core{{/pix}}{{nextweek}}</p>{{/hasdue}}
+    <p class="local-recertification-period" data-region="period">{{periodtext}}{{#enabled}}{{^hasdue}} {{nextweek}}{{/hasdue}}{{/enabled}}</p>
+    {{#hasdue}}<p class="local-recertification-due" role="status">{{#pix}}i/warning, core{{/pix}}{{nextweek}}</p>{{/hasdue}}
 
     {{#haspoints}}
-    <figure class="local-recertify-timeline" aria-hidden="true">
-        <div class="local-recertify-track" style="--expired: {{expiredzone}}%; --window: {{windowwidth}}%">
-            <span class="local-recertify-zone-expired"></span>
-            <span class="local-recertify-zone-window"></span>
-            <span class="local-recertify-today"><span>{{#str}}rel:today, local_recertify{{/str}}{{#windowdays}} · {{#str}}reminderwindow, local_recertify, {{windowdays}}{{/str}}{{/windowdays}}</span></span>
+    <figure class="local-recertification-timeline" aria-hidden="true">
+        <div class="local-recertification-track" style="--expired: {{expiredzone}}%; --window: {{windowwidth}}%">
+            <span class="local-recertification-zone-expired"></span>
+            <span class="local-recertification-zone-window"></span>
+            <span class="local-recertification-today"><span>{{#str}}rel:today, local_recertification{{/str}}{{#windowdays}} · {{#str}}reminderwindow, local_recertification, {{windowdays}}{{/str}}{{/windowdays}}</span></span>
             {{#points}}
-            <span class="local-recertify-dot tone-{{tone}}" style="left: {{pos}}%; --lane: {{lane}}" title="{{label}}"></span>
+            <span class="local-recertification-dot tone-{{tone}}" style="left: {{pos}}%; --lane: {{lane}}" title="{{label}}"></span>
             {{/points}}
         </div>
-        <div class="local-recertify-axis" style="--expired: {{expiredzone}}%; --window: {{windowwidth}}%">
-            <span class="is-expired">{{#str}}tile:expired, local_recertify{{/str}}</span>
+        <div class="local-recertification-axis" style="--expired: {{expiredzone}}%; --window: {{windowwidth}}%">
+            <span class="is-expired">{{#str}}tile:expired, local_recertification{{/str}}</span>
             <span class="is-end">{{periodend}}</span>
         </div>
     </figure>
     {{/haspoints}}
 
-    <p class="local-recertify-filters">
+    <p class="local-recertification-filters">
         {{#tiles}}
-        <a class="local-recertify-filter tone-{{tone}}{{#active}} active{{/active}}" href="{{url}}"{{#active}} aria-current="true"{{/active}}><strong>{{count}}</strong> {{label}}</a>
+        <a class="local-recertification-filter tone-{{tone}}{{#active}} active{{/active}}" href="{{url}}"{{#active}} aria-current="true"{{/active}}><strong>{{count}}</strong> {{label}}</a>
         {{/tiles}}
     </p>
-    {{#filtered}}<p><a href="{{allurl}}">{{#str}}showall, local_recertify{{/str}}</a></p>{{/filtered}}
+    {{#filtered}}<p><a href="{{allurl}}">{{#str}}showall, local_recertification{{/str}}</a></p>{{/filtered}}
 
     {{#hasrows}}
     <div class="table-responsive">
-        <table class="table generaltable table-hover local-recertify-status mb-0">
+        <table class="table generaltable table-hover local-recertification-status mb-0">
             <thead>
                 <tr>
-                    <th scope="col">{{#str}}learner, local_recertify{{/str}}</th>
-                    <th scope="col">{{#str}}status, local_recertify{{/str}}</th>
-                    <th scope="col">{{#str}}completed, local_recertify{{/str}}</th>
-                    <th scope="col">{{#str}}expires, local_recertify{{/str}}</th>
-                    <th scope="col" class="text-end">{{#str}}past, local_recertify{{/str}}</th>
+                    <th scope="col">{{#str}}learner, local_recertification{{/str}}</th>
+                    <th scope="col">{{#str}}status, local_recertification{{/str}}</th>
+                    <th scope="col">{{#str}}completed, local_recertification{{/str}}</th>
+                    <th scope="col">{{#str}}expires, local_recertification{{/str}}</th>
+                    <th scope="col" class="text-end">{{#str}}past, local_recertification{{/str}}</th>
                 </tr>
             </thead>
             <tbody>
@@ -102,5 +102,5 @@
         </table>
     </div>
     {{/hasrows}}
-    {{^hasrows}}<p class="text-muted border rounded text-center py-4">{{#str}}nolearners, local_recertify{{/str}}</p>{{/hasrows}}
+    {{^hasrows}}<p class="text-muted border rounded text-center py-4">{{#str}}nolearners, local_recertification{{/str}}</p>{{/hasrows}}
 </div>

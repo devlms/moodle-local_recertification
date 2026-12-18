@@ -14,19 +14,19 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_recertify\output;
+namespace local_recertification\output;
 
-use local_recertify\local\settings;
+use local_recertification\local\settings;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_recertify\output\status_page::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_recertification\output\status_page::class)]
 /**
  * Tests for the data behind the status page.
  *
- * @package    local_recertify
+ * @package    local_recertification
  * @category   test
  * @copyright  2026 DevLMS <contact@devlms.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_recertify\output\status_page
+ * @covers     \local_recertification\output\status_page
  */
 final class status_page_test extends \advanced_testcase {
     /** @var int A fixed "now". */

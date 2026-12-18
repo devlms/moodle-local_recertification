@@ -14,15 +14,15 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_recertify\task;
+namespace local_recertification\task;
 
-use local_recertify\event\certification_expired;
-use local_recertify\local\{notifier, resetter, schedule, settings};
+use local_recertification\event\certification_expired;
+use local_recertification\local\{notifier, resetter, schedule, settings};
 
 /**
  * Daily: send reminders, then reset expired certifications, in every course that has it on.
  *
- * @package    local_recertify
+ * @package    local_recertification
  * @copyright  2026 DevLMS <contact@devlms.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -36,7 +36,7 @@ class process extends \core\task\scheduled_task {
      * @return string
      */
     public function get_name() {
-        return get_string('task:process', 'local_recertify');
+        return get_string('task:process', 'local_recertification');
     }
 
     /**
@@ -60,7 +60,7 @@ class process extends \core\task\scheduled_task {
                 continue;
             }
             if ($why = resetter::blocking_criteria($courseid)) {
-                mtrace("Recertification: course $courseid skipped: " . get_string($why, 'local_recertify'));
+                mtrace("Recertification: course $courseid skipped: " . get_string($why, 'local_recertification'));
                 continue;
             }
             $cfg = settings::get($courseid);

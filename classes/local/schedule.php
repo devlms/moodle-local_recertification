@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_recertify\local;
+namespace local_recertification\local;
 
 use context_course;
 use stdClass;
@@ -25,7 +25,7 @@ use stdClass;
  * A certification expires a fixed number of days after the course was completed. Only learners
  * with an active enrolment are reminded or reset.
  *
- * @package    local_recertify
+ * @package    local_recertification
  * @copyright  2026 DevLMS <contact@devlms.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -72,7 +72,7 @@ final class schedule {
                 continue;
             }
             $nearest = min($applies);
-            $sent = $DB->record_exists('local_recertify_notice', ['courseid' => $cfg->courseid, 'userid' => $row->userid,
+            $sent = $DB->record_exists('local_recertification_notice', ['courseid' => $cfg->courseid, 'userid' => $row->userid,
                 'timecompleted' => $row->timecompleted, 'daysbefore' => $nearest]);
             if (!$sent) {
                 $due[] = (object) ['userid' => (int) $row->userid, 'timecompleted' => (int) $row->timecompleted,
@@ -94,8 +94,8 @@ final class schedule {
         foreach (settings::reminder_days($cfg) as $days) {
             $key = ['courseid' => $cfg->courseid, 'userid' => $reminder->userid,
                 'timecompleted' => $reminder->timecompleted, 'daysbefore' => $days];
-            if ($days >= $reminder->daysbefore && !$DB->record_exists('local_recertify_notice', $key)) {
-                $DB->insert_record('local_recertify_notice', (object) ($key + ['timesent' => $now]));
+            if ($days >= $reminder->daysbefore && !$DB->record_exists('local_recertification_notice', $key)) {
+                $DB->insert_record('local_recertification_notice', (object) ($key + ['timesent' => $now]));
             }
         }
     }
@@ -111,7 +111,7 @@ final class schedule {
      */
     public static function status(stdClass $cfg, int $userid, int $now): stdClass {
         global $DB;
-        $past = $DB->count_records('local_recertify_history', ['courseid' => $cfg->courseid, 'userid' => $userid]);
+        $past = $DB->count_records('local_recertification_history', ['courseid' => $cfg->courseid, 'userid' => $userid]);
         $timecompleted = (int) $DB->get_field(
             'course_completions',
             'timecompleted',

@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_recertify\privacy;
+namespace local_recertification\privacy;
 
 use context;
 use context_course;
@@ -29,7 +29,7 @@ use core_privacy\local\request\writer;
 /**
  * Privacy provider: archived certifications and the reminders sent.
  *
- * @package    local_recertify
+ * @package    local_recertification
  * @copyright  2026 DevLMS <contact@devlms.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -38,7 +38,7 @@ final class provider implements
     \core_privacy\local\request\core_userlist_provider,
     \core_privacy\local\request\plugin\provider {
     /** @var string[] Tables with a courseid and a userid. */
-    private const TABLES = ['local_recertify_history', 'local_recertify_notice'];
+    private const TABLES = ['local_recertification_history', 'local_recertification_notice'];
 
     /**
      * Describe the personal data stored.
@@ -47,14 +47,14 @@ final class provider implements
      * @return collection
      */
     public static function get_metadata(collection $collection): collection {
-        $collection->add_database_table('local_recertify_history', [
+        $collection->add_database_table('local_recertification_history', [
             'userid' => 'privacy:metadata:history:userid',
             'timecompleted' => 'privacy:metadata:history:timecompleted',
             'timeexpired' => 'privacy:metadata:history:timeexpired',
             'finalgrade' => 'privacy:metadata:history:finalgrade',
             'archive' => 'privacy:metadata:history:archive',
         ], 'privacy:metadata:history');
-        $collection->add_database_table('local_recertify_notice', [
+        $collection->add_database_table('local_recertification_notice', [
             'userid' => 'privacy:metadata:notice:userid',
             'daysbefore' => 'privacy:metadata:notice:daysbefore',
             'timecompleted' => 'privacy:metadata:notice:timecompleted',
@@ -118,13 +118,13 @@ final class provider implements
                 'timeexpired' => transform::datetime($h->timeexpired),
                 'finalgrade' => $h->finalgrade === null ? null : (float) $h->finalgrade,
                 'archive' => json_decode($h->archive),
-            ], array_values($DB->get_records('local_recertify_history', $params, 'timecompleted')));
+            ], array_values($DB->get_records('local_recertification_history', $params, 'timecompleted')));
             $reminders = array_map(fn($n) => (object) [
                 'daysbefore' => (int) $n->daysbefore,
                 'timesent' => transform::datetime($n->timesent),
-            ], array_values($DB->get_records('local_recertify_notice', $params, 'timesent')));
+            ], array_values($DB->get_records('local_recertification_notice', $params, 'timesent')));
             writer::with_context($context)->export_data(
-                [get_string('pluginname', 'local_recertify')],
+                [get_string('pluginname', 'local_recertification')],
                 (object) ['certifications' => $certifications, 'reminders' => $reminders]
             );
         }

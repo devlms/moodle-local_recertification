@@ -14,20 +14,20 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_recertify\local;
+namespace local_recertification\local;
 
 use stdClass;
 
 /**
  * Recertification settings per course.
  *
- * @package    local_recertify
+ * @package    local_recertification
  * @copyright  2026 DevLMS <contact@devlms.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class settings {
     /** @var string Table. */
-    private const TABLE = 'local_recertify_course';
+    private const TABLE = 'local_recertification_course';
 
     /**
      * Settings for a course, with defaults when none are saved.

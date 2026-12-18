@@ -14,37 +14,37 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_recertify;
+namespace local_recertification;
 
-use local_recertify\form\settings_form;
+use local_recertification\form\settings_form;
 
 defined('MOODLE_INTERNAL') || die();
 
 global $CFG;
 // Coverage resolves CoversFunction before any test runs, so the functions must be loaded here.
-require_once($CFG->dirroot . '/local/recertify/lib.php');
+require_once($CFG->dirroot . '/local/recertification/lib.php');
 
-#[\PHPUnit\Framework\Attributes\CoversFunction('local_recertify_extend_navigation_course')]
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_recertify\form\settings_form::class)]
+#[\PHPUnit\Framework\Attributes\CoversFunction('local_recertification_extend_navigation_course')]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_recertification\form\settings_form::class)]
 /**
  * Tests for navigation and the settings form.
  *
- * @package    local_recertify
+ * @package    local_recertification
  * @category   test
  * @copyright  2026 DevLMS <contact@devlms.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     ::local_recertify_extend_navigation_course
- * @covers     \local_recertify\form\settings_form
+ * @covers     ::local_recertification_extend_navigation_course
+ * @covers     \local_recertification\form\settings_form
  */
 final class lib_test extends \advanced_testcase {
     public function test_navigation_only_for_staff(): void {
         global $CFG;
-        require_once($CFG->dirroot . '/local/recertify/lib.php');
+        require_once($CFG->dirroot . '/local/recertification/lib.php');
         $this->resetAfterTest();
         $course = $this->getDataGenerator()->create_course();
         $nav = function () use ($course): int {
             $root = \navigation_node::create('root');
-            local_recertify_extend_navigation_course($root, $course, \context_course::instance($course->id));
+            local_recertification_extend_navigation_course($root, $course, \context_course::instance($course->id));
             return count($root->children);
         };
         $this->setUser($this->getDataGenerator()->create_and_enrol($course, 'editingteacher'));
@@ -56,7 +56,7 @@ final class lib_test extends \advanced_testcase {
     public function test_settings_form(): void {
         $this->resetAfterTest();
         $this->setAdminUser();
-        $form = new settings_form(new \moodle_url('/local/recertify/status.php'));
+        $form = new settings_form(new \moodle_url('/local/recertification/status.php'));
         $this->assertStringContainsString('name="perioddays"', $form->render());
         $this->assertArrayHasKey('perioddays', $form->validation(['perioddays' => 0], []));
         $this->assertSame([], $form->validation(['perioddays' => 365], []));

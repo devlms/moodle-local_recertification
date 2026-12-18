@@ -14,9 +14,9 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_recertify\output;
+namespace local_recertification\output;
 
-use local_recertify\local\{schedule, settings};
+use local_recertification\local\{schedule, settings};
 use moodle_url;
 use renderer_base;
 use stdClass;
@@ -24,7 +24,7 @@ use stdClass;
 /**
  * The recertification status of every learner in a course.
  *
- * @package    local_recertify
+ * @package    local_recertification
  * @copyright  2026 DevLMS <contact@devlms.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -79,26 +79,26 @@ class status_page implements \renderable, \templatable {
     public static function relative(int $time, int $now): string {
         $days = (int) floor(($time - $now) / DAYSECS);
         if ($days === 0) {
-            return get_string('rel:today', 'local_recertify');
+            return get_string('rel:today', 'local_recertification');
         }
         if ($days === 1) {
-            return get_string('rel:tomorrow', 'local_recertify');
+            return get_string('rel:tomorrow', 'local_recertification');
         }
         if ($days === -1) {
-            return get_string('rel:yesterday', 'local_recertify');
+            return get_string('rel:yesterday', 'local_recertification');
         }
-        return get_string($days > 0 ? 'rel:in' : 'rel:ago', 'local_recertify', abs($days));
+        return get_string($days > 0 ? 'rel:in' : 'rel:ago', 'local_recertification', abs($days));
     }
 
     /**
-     * Export for local_recertify/status.
+     * Export for local_recertification/status.
      *
      * @param renderer_base $output
      * @return array
      */
     public function export_for_template(renderer_base $output): array {
         $filter = isset(self::STATES[$this->filter]) ? $this->filter : '';
-        $url = new moodle_url('/local/recertify/status.php', ['courseid' => $this->course->id]);
+        $url = new moodle_url('/local/recertification/status.php', ['courseid' => $this->course->id]);
         $counts = array_fill_keys(array_keys(self::STATES), 0);
         $due = 0;
         $rows = [];
@@ -129,7 +129,7 @@ class status_page implements \renderable, \templatable {
                 'name' => fullname($user),
                 'picture' => $output->user_picture($user, ['size' => 35, 'link' => false, 'alttext' => false]),
                 'statekey' => $status->state,
-                'state' => get_string('state:' . $status->state, 'local_recertify'),
+                'state' => get_string('state:' . $status->state, 'local_recertification'),
                 'badge' => 'badge ' . $badge,
                 'completed' => $status->timecompleted
                     ? userdate($status->timecompleted, get_string('strftimedate', 'langconfig')) : '',
@@ -147,7 +147,7 @@ class status_page implements \renderable, \templatable {
         foreach (self::TILES as $state) {
             $tiles[] = [
                 'key' => $state,
-                'label' => get_string('tile:' . $state, 'local_recertify'),
+                'label' => get_string('tile:' . $state, 'local_recertification'),
                 'count' => $counts[$state],
                 'tone' => self::STATES[$state][2],
                 'url' => (new moodle_url($url, ['state' => $state]))->out(false),
@@ -175,7 +175,7 @@ class status_page implements \renderable, \templatable {
         $key = ($enabled ? 'nextweek' : 'nextweekoff') . ($due === 0 ? '0' : ($due === 1 ? '1' : ''));
         $days = settings::reminder_days($this->cfg);
         $last = array_pop($days);
-        $reminders = $days ? get_string('andlist', 'local_recertify', ['list' => implode(', ', $days), 'last' => $last])
+        $reminders = $days ? get_string('andlist', 'local_recertification', ['list' => implode(', ', $days), 'last' => $last])
             : (string) $last;
 
         return [
@@ -185,7 +185,7 @@ class status_page implements \renderable, \templatable {
             'reminders' => $reminders,
             'periodtext' => get_string(
                 'period',
-                'local_recertify',
+                'local_recertification',
                 ['period' => (int) $this->cfg->perioddays, 'reminders' => $reminders]
             ),
             'tiles' => $tiles,
@@ -194,8 +194,8 @@ class status_page implements \renderable, \templatable {
             'expiredzone' => self::EXPIREDZONE,
             'windowwidth' => round((100 - self::EXPIREDZONE) * min(1, $window / $period), 2),
             'windowdays' => $window,
-            'periodend' => get_string('rel:in', 'local_recertify', $period),
-            'nextweek' => get_string($key, 'local_recertify', $due),
+            'periodend' => get_string('rel:in', 'local_recertification', $period),
+            'nextweek' => get_string($key, 'local_recertification', $due),
             'hasdue' => $enabled && $due > 0,
             'rows' => array_values($rows),
             'hasrows' => (bool) $rows,

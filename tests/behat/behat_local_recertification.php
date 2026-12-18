@@ -15,9 +15,9 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * Behat steps for local_recertify.
+ * Behat steps for local_recertification.
  *
- * @package    local_recertify
+ * @package    local_recertification
  * @category   test
  * @copyright  2026 DevLMS <contact@devlms.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -30,13 +30,13 @@ require_once(__DIR__ . '/../../../../lib/behat/behat_base.php');
 /**
  * Named pages and completion setup for the plugin.
  *
- * @package    local_recertify
+ * @package    local_recertification
  * @copyright  2026 DevLMS <contact@devlms.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class behat_local_recertify extends behat_base {
+class behat_local_recertification extends behat_base {
     /**
-     * Resolve "local_recertify > Status" with a course shortname or full name.
+     * Resolve "local_recertification > Status" with a course shortname or full name.
      *
      * @param string $type
      * @param string $identifier
@@ -44,7 +44,7 @@ class behat_local_recertify extends behat_base {
      */
     protected function resolve_page_instance_url(string $type, string $identifier): moodle_url {
         if (strtolower($type) === 'status') {
-            return new moodle_url('/local/recertify/status.php', ['courseid' => $this->get_course_id($identifier)]);
+            return new moodle_url('/local/recertification/status.php', ['courseid' => $this->get_course_id($identifier)]);
         }
         throw new Exception("Unknown page type '$type'.");
     }
