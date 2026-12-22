@@ -1,13 +1,13 @@
 .local-recertification-period {
     max-width: 48rem;
-    color: #495057;
+    color: var(--bs-body-color, #495057);
 }
 
 .local-recertification-due {
     display: flex;
     gap: .35rem;
     align-items: center;
-    color: #7a4b00;
+    color: var(--bs-warning-text-emphasis, #7a4b00);
     font-weight: 600;
 }
 
@@ -38,7 +38,7 @@
 .local-recertification-zone-window {
     left: var(--expired);
     width: var(--window);
-    background: #fdf3e1;
+    background: var(--bs-warning-bg-subtle, #fdf3e1);
 }
 
 .local-recertification-today {
@@ -53,7 +53,7 @@
     position: absolute;
     top: 0;
     left: .4rem;
-    color: #1d2125;
+    color: var(--bs-body-color, #1d2125);
     font-size: .8125rem;
     font-weight: 600;
     line-height: 1;
@@ -116,7 +116,7 @@
 }
 
 .local-recertification-filter {
-    color: #1d2125;
+    color: var(--bs-body-color, #1d2125);
 }
 
 .local-recertification-filter strong {
