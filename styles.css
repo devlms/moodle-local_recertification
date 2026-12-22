@@ -72,7 +72,7 @@
 }
 
 .local-recertification-dot.tone-success {
-    background: #357a32;
+    background: var(--bs-success, #357a32);
 }
 
 .local-recertification-dot.tone-warning {
@@ -80,14 +80,14 @@
 }
 
 .local-recertification-dot.tone-danger {
-    background: #ca3120;
+    background: var(--bs-danger, #ca3120);
 }
 
 .local-recertification-axis {
     position: relative;
     height: 1.5rem;
     margin-top: .35rem;
-    color: #5b6269;
+    color: var(--bs-secondary-color, #5b6269);
     font-size: .8125rem;
 }
 
