@@ -46,7 +46,7 @@
     top: -1.6rem;
     bottom: -.4rem;
     left: var(--expired);
-    border-left: 2px solid #1d2125;
+    border-left: 2px solid #1d2125; /* mark */
 }
 
 .local-recertification-today > span {
@@ -62,6 +62,7 @@
 
 .local-recertification-dot {
     position: absolute;
+    left: var(--pos);
     bottom: calc(.35rem + var(--lane) * .95rem);
     width: .8rem;
     height: .8rem;
@@ -138,4 +139,60 @@
 
 .local-recertification-settings {
     max-width: 40rem;
+}
+
+@media (min-width: 768px) {
+    .local-recertification-status th.local-recertification-end,
+    .local-recertification-status td.local-recertification-end {
+        text-align: right;
+    }
+}
+
+/* Phones: every row reads as a card, so no column or button is cut off. */
+@media (max-width: 767.98px) {
+    .local-recertification-status,
+    .local-recertification-status tbody,
+    .local-recertification-status tr,
+    .local-recertification-status tbody th,
+    .local-recertification-status tbody td {
+        display: block;
+        width: 100%;
+    }
+
+    .local-recertification-status thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+    }
+
+    .local-recertification-status tbody tr {
+        padding: .75rem .5rem;
+        border-bottom: 1px solid var(--bs-border-color, #dee2e6);
+    }
+
+    .local-recertification-status tbody th,
+    .local-recertification-status tbody td {
+        padding: .2rem 0;
+        border: 0;
+        background: none;
+        text-align: start;
+        white-space: normal;
+    }
+
+    .local-recertification-status tbody td[data-label] {
+        display: grid;
+        grid-template-columns: 8.5rem minmax(0, 1fr);
+        gap: .75rem;
+        align-items: baseline;
+        justify-items: start;
+    }
+
+    .local-recertification-status tbody td[data-label]::before {
+        content: attr(data-label);
+        color: var(--bs-secondary-color, #5b6269);
+        font-size: .875rem;
+        font-weight: 400;
+    }
 }

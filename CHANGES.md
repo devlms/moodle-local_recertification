@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- In a right-to-left language the timeline's dots now sit on the right dates. They used to run the other way from the chart.
+- On a phone, each learner reads as a card, so no column is cut off.
 - Colours follow the site theme on Moodle 5.x.
 
 ## 1.2.0 (2026-12-18)
