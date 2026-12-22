@@ -74,29 +74,29 @@
     {{#filtered}}<p><a href="{{allurl}}">{{#str}}showall, local_recertification{{/str}}</a></p>{{/filtered}}
 
     {{#hasrows}}
-    <table role="table" class="table generaltable table-hover local-recertification-status mb-0">
-        <thead role="rowgroup">
-            <tr role="row">
-                <th scope="col" role="columnheader">{{#str}}learner, local_recertification{{/str}}</th>
-                <th scope="col" role="columnheader">{{#str}}status, local_recertification{{/str}}</th>
-                <th scope="col" role="columnheader">{{#str}}completed, local_recertification{{/str}}</th>
-                <th scope="col" role="columnheader">{{#str}}expires, local_recertification{{/str}}</th>
-                <th scope="col" role="columnheader" class="local-recertification-end">{{#str}}past, local_recertification{{/str}}</th>
+    <table class="table generaltable table-hover local-recertification-status mb-0">
+        <thead>
+            <tr>
+                <th scope="col">{{#str}}learner, local_recertification{{/str}}</th>
+                <th scope="col">{{#str}}status, local_recertification{{/str}}</th>
+                <th scope="col">{{#str}}completed, local_recertification{{/str}}</th>
+                <th scope="col">{{#str}}expires, local_recertification{{/str}}</th>
+                <th scope="col" class="local-recertification-end">{{#str}}past, local_recertification{{/str}}</th>
             </tr>
         </thead>
-        <tbody role="rowgroup">
+        <tbody>
             {{#rows}}
-            <tr role="row" data-state="{{statekey}}">
-                <td role="cell"><div class="d-flex align-items-center">{{{picture}}}<span class="ms-2">{{name}}</span></div></td>
-                <td role="cell" data-label="{{#str}}status, local_recertification{{/str}}"><span class="{{badge}}">{{state}}</span></td>
-                <td role="cell" data-label="{{#str}}completed, local_recertification{{/str}}">{{completed}}{{^completed}}<span class="text-muted">-</span>{{/completed}}</td>
-                <td role="cell" data-label="{{#str}}expires, local_recertification{{/str}}">
+            <tr data-state="{{statekey}}">
+                <td><div class="d-flex align-items-center">{{{picture}}}<span class="ms-2">{{name}}</span></div></td>
+                <td data-label="{{#str}}status, local_recertification{{/str}}"><span class="{{badge}}">{{state}}</span></td>
+                <td data-label="{{#str}}completed, local_recertification{{/str}}">{{completed}}{{^completed}}<span class="text-muted">-</span>{{/completed}}</td>
+                <td data-label="{{#str}}expires, local_recertification{{/str}}">
                     <div>
                         {{#expires}}{{expires}}<div class="small text-muted">{{expiresin}}</div>{{/expires}}
                         {{^expires}}<span class="text-muted">-</span>{{/expires}}
                     </div>
                 </td>
-                <td role="cell" data-label="{{#str}}past, local_recertification{{/str}}" class="local-recertification-end">{{past}}</td>
+                <td data-label="{{#str}}past, local_recertification{{/str}}" class="local-recertification-end">{{past}}</td>
             </tr>
             {{/rows}}
         </tbody>
